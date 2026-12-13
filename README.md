@@ -198,6 +198,27 @@ nlohmann::json sendMessageJson{
 	}
 ```
 
+### Voice calls
+
+The `calls` methods control WhatsApp voice calls of the instance: 1:1 calls only, one call at a time, on plans that include calls. They start, accept, reject and end calls and return the call state and the recording. The call audio needs WebRTC, which this library does not include, so a call answered from C++ is silent. Outgoing calls work only to chats that wrote or called the instance in the last 72 hours.
+
+```cpp
+greenapi::Response dial = instance1101000001.calls.callsDial("71234567890@c.us");
+std::string callId = dial.bodyJson["callId"].get<std::string>();
+
+greenapi::Response state = instance1101000001.calls.callsState();
+std::cout << state.bodyJson["state"] << std::endl;
+
+instance1101000001.calls.callsHangUp();
+
+greenapi::Response recording = instance1101000001.calls.getCallRecording(callId);
+greenapi::Response incoming = instance1101000001.journals.lastIncomingCalls(60);
+```
+
+`callId` is the `idMessage` of the call webhooks (`incomingCall`, `outgoingCall`), enable them with `incomingCallWebhook` and `outgoingCallWebhook` in `account.setSettings`. The methods that need a call return status code 409 when there is none.
+
+Link to the example: [test_calls.cpp](./examples/test_calls.cpp).
+
 ### Working with library examples
 
 All examples are put in the examples folder, every file has examples of all the methods with all the supported parameters
@@ -217,6 +238,7 @@ To run a particular example it is required to copy a code section into your main
 | Examples of status methods                  | [test_statuses.cpp](./examples/test_statuses.cpp)             |
 | Examples of read mark methods               | [test_readMark.cpp](./examples/test_readMark.cpp)             |
 | Examples of service methods                 | [test_serviceMethods.cpp](./examples/test_serviceMethods.cpp) |
+| Examples of voice call methods              | [test_calls.cpp](./examples/test_calls.cpp)                   |
 
 ## Full list of all methods
 
@@ -234,6 +256,13 @@ To run a particular example it is required to copy a code section into your main
 | `account.getAuthorizationCode`       | Method for authorizing by phone number                                                       | [GetAuthorizationCode](https://green-api.com/en/docs/api/account/GetAuthorizationCode/)                     |
 | `account.getStateInstanceHistory`    | Method for getting the history of instance state changes in chronological order              | [GetStateInstanceHistory](https://green-api.com/en/docs/api/account/GetStateInstanceHistory/)               |
 | `device.getDeviceInfo`               | Method for getting information about the device (phone) on which the WhatsApp Business application is running    | [GetDeviceInfo](https://green-api.com/en/docs/api/phone/GetDeviceInfo/)                                     |
+| `calls.callsDial`                    | Method for starting an outgoing voice call                                                                       | [CallsDial](https://green-api.com/en/docs/api/calls/callsDial/)                                             |
+| `calls.callsAccept`                  | Method for accepting the incoming call                                                                           | [CallsAccept](https://green-api.com/en/docs/api/calls/callsAccept/)                                         |
+| `calls.callsReject`                  | Method for rejecting the incoming call                                                                           | [CallsReject](https://green-api.com/en/docs/api/calls/callsReject/)                                         |
+| `calls.callsHangUp`                  | Method for ending the current call                                                                               | [CallsHangUp](https://green-api.com/en/docs/api/calls/callsHangUp/)                                         |
+| `calls.callsState`                   | Method for getting the current call state                                                                        | [CallsState](https://green-api.com/en/docs/api/calls/callsState/)                                           |
+| `calls.callsGetIceServers`           | Method for getting the ICE servers for the call audio                                                            | [CallsGetIceServers](https://green-api.com/en/docs/api/calls/callsGetIceServers/)                           |
+| `calls.getCallRecording`             | Method for getting the recording of a call                                                                       |                                                                                                             |
 | `groups.createGroup`                 | Method for creating a group chat                                                                           | [CreateGroup](https://green-api.com/en/docs/api/groups/CreateGroup/)                                        |
 | `groups.updateGroupName`             | Method for changing a group chat name                                                                               | [UpdateGroupName](https://green-api.com/en/docs/api/groups/UpdateGroupName/)                                |
 | `groups.getGroupData`                | Method for getting a group chat data                                                                                     | [GetGroupData](https://green-api.com/en/docs/api/groups/GetGroupData/)                                      |

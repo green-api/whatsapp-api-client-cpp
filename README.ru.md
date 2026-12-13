@@ -200,6 +200,27 @@ nlohmann::json sendMessageJson{
 	}
 ```
 
+### Голосовые звонки
+
+Методы `calls` управляют голосовыми звонками WhatsApp инстанса: только звонки 1:1, один звонок за раз, на тарифах со звонками. Они начинают, принимают, отклоняют и завершают звонки и возвращают состояние звонка и запись. Для звука звонка нужен WebRTC, которого нет в этой библиотеке, поэтому звонок, принятый из C++, идёт без звука. Исходящие звонки работают только в чаты, которые писали или звонили инстансу за последние 72 часа.
+
+```cpp
+greenapi::Response dial = instance1101000001.calls.callsDial("71234567890@c.us");
+std::string callId = dial.bodyJson["callId"].get<std::string>();
+
+greenapi::Response state = instance1101000001.calls.callsState();
+std::cout << state.bodyJson["state"] << std::endl;
+
+instance1101000001.calls.callsHangUp();
+
+greenapi::Response recording = instance1101000001.calls.getCallRecording(callId);
+greenapi::Response incoming = instance1101000001.journals.lastIncomingCalls(60);
+```
+
+`callId` совпадает с `idMessage` в уведомлениях о звонках (`incomingCall`, `outgoingCall`), включите их через `incomingCallWebhook` и `outgoingCallWebhook` в `account.setSettings`. Методы, которым нужен звонок, возвращают код 409, если звонка нет.
+
+Ссылка на пример: [test_calls.cpp](./examples/test_calls.cpp).
+
 ### Работа с примерами библиотеки
 
 Все примеры собранны в папке examples, каждый из файлов примера содержит примеры всех методов библиотеки со всеми параметрами, которые поддерживает конкретный метод.
@@ -219,6 +240,7 @@ nlohmann::json sendMessageJson{
 | Примеры работы методов статусов             | [test_statuses.cpp](./examples/test_statuses.cpp)             |
 | Примеры работы методов отметкок о прочтении | [test_readMark.cpp](./examples/test_readMark.cpp)             |
 | Примеры работы методов сервисных методов    | [test_serviceMethods.cpp](./examples/test_serviceMethods.cpp) |
+| Примеры работы методов голосовых звонков    | [test_calls.cpp](./examples/test_calls.cpp)                   |
 
 ## Полный список методов библиотеки
 
@@ -236,6 +258,13 @@ nlohmann::json sendMessageJson{
 | `account.getAuthorizationCode`       | Метод предназначен для авторизации инстанса по номеру телефона                                                            | [GetAuthorizationCode](https://green-api.com/docs/api/account/GetAuthorizationCode/)                     |
 | `account.getStateInstanceHistory`    | Метод возвращает историю изменений состояния инстанса в хронологическом порядке                                           | [GetStateInstanceHistory](https://green-api.com/en/docs/api/account/GetStateInstanceHistory/)            |
 | `device.getDeviceInfo`               | Метод предназначен для получения информации об устройстве (телефоне), на котором запущено приложение WhatsApp Business    | [GetDeviceInfo](https://green-api.com/docs/api/phone/GetDeviceInfo/)                                     |
+| `calls.callsDial`                    | Метод начинает исходящий голосовой звонок                                                                                 | [CallsDial](https://green-api.com/docs/api/calls/callsDial/)                                             |
+| `calls.callsAccept`                  | Метод принимает входящий звонок                                                                                           | [CallsAccept](https://green-api.com/docs/api/calls/callsAccept/)                                         |
+| `calls.callsReject`                  | Метод отклоняет входящий звонок                                                                                           | [CallsReject](https://green-api.com/docs/api/calls/callsReject/)                                         |
+| `calls.callsHangUp`                  | Метод завершает текущий звонок                                                                                            | [CallsHangUp](https://green-api.com/docs/api/calls/callsHangUp/)                                         |
+| `calls.callsState`                   | Метод возвращает текущее состояние звонка                                                                                 | [CallsState](https://green-api.com/docs/api/calls/callsState/)                                           |
+| `calls.callsGetIceServers`           | Метод возвращает ICE-серверы для звука звонка                                                                             | [CallsGetIceServers](https://green-api.com/docs/api/calls/callsGetIceServers/)                           |
+| `calls.getCallRecording`             | Метод возвращает запись звонка                                                                                            |                                                                                                          |
 | `groups.createGroup`                 | Метод предназначен для создания группового чата                                                                           | [CreateGroup](https://green-api.com/docs/api/groups/CreateGroup/)                                        |
 | `groups.updateGroupName`             | Метод изменяет наименование группового чата                                                                               | [UpdateGroupName](https://green-api.com/docs/api/groups/UpdateGroupName/)                                |
 | `groups.getGroupData`                | Метод получает данные группового чата                                                                                     | [GetGroupData](https://green-api.com/docs/api/groups/GetGroupData/)                                      |

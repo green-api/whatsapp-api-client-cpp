@@ -34,6 +34,7 @@ namespace greenapi
 		Statuses statuses;
 		ReadMark readMark;
 		ServiceMethods serviceMethods;
+		Calls calls;
 
 		/*
 		* To make HTTP API requests to the GREEN API servers, you must use the parameters specified in your instance settings on your account:

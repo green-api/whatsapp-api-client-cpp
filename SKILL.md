@@ -358,6 +358,7 @@ All methods are organized into groups via `GreenApi` class members:
 | `client.queues` | Manage send queue | `references/queues.md` |
 | `client.readMark` | Mark messages as read | `references/readMark.md` |
 | `client.serviceMethods` | Avatar, contacts, chat list | `references/serviceMethods.md` |
+| `client.calls` | Voice call control (no audio), recordings | `references/calls.md` |
 
 ### Quick Method Index
 
@@ -378,6 +379,8 @@ All methods are organized into groups via `GreenApi` class members:
 **ReadMark**: `readChat`
 
 **ServiceMethods**: `checkWhatsapp`, `getAvatar`, `getContacts`, `getContactInfo`, `editMessage`, `deleteMessage`, `archiveChat`, `unarchiveChat`, `setDisappearingChat`, `getChats`, `sendTyping`
+
+**Calls**: `callsDial`, `callsAccept`, `callsReject`, `callsHangUp`, `callsState`, `callsGetIceServers`, `getCallRecording`
 
 ---
 

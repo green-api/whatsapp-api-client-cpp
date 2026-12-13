@@ -22,6 +22,7 @@
 #include "./methods/statuses.hpp"
 #include "./methods/readMark.hpp"
 #include "./methods/serviceMethods.hpp"
+#include "./methods/calls.hpp"
 
 /*
 * Library methods response

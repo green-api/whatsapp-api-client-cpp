@@ -19,7 +19,8 @@ namespace greenapi
 		groups(this->apiUrl, this->mediaUrl, this->idInstance, this->apiTokenInstance),
 		statuses(this->apiUrl, this->mediaUrl, this->idInstance, this->apiTokenInstance),
 		readMark(this->apiUrl, this->mediaUrl, this->idInstance, this->apiTokenInstance),
-		serviceMethods(this->apiUrl, this->mediaUrl, this->idInstance, this->apiTokenInstance)
+		serviceMethods(this->apiUrl, this->mediaUrl, this->idInstance, this->apiTokenInstance),
+		calls(this->apiUrl, this->mediaUrl, this->idInstance, this->apiTokenInstance)
 	{
 		GreenApi::countInstances++;
 
